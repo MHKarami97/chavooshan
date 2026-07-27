@@ -248,7 +248,7 @@ video {
   margin: 0;
 }
 
-/* ---------------- Experience card ---------------- */
+/* ---------------- Leader card ---------------- */
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -311,7 +311,7 @@ video {
   -webkit-box-orient: vertical;
 }
 
-/* ---------------- Experience detail ---------------- */
+/* ---------------- Leader detail ---------------- */
 .experience-detail {
   padding: var(--spacing-32) 0;
 }

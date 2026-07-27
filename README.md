@@ -1,8 +1,7 @@
-# تجربه‌نامه — Jekyll PWA Experience Sharing Platform
+# چاوشان — Jekyll PWA Tour Leader Directory
 
-پروژه‌ای برای ثبت و اشتراک‌گذاری تجربه‌های واقعی مردم (کار در شرکت، خرید از فروشگاه،
-سفر، تعامل با افراد خدماتی و ...)، ساخته‌شده با **Jekyll**، به‌صورت **PWA کامل** (قابل نصب،
-آفلاین‌کار) و آماده هاست روی **GitHub Pages**.
+پروژه‌ای برای معرفی و ثبت‌نام لیدرهای گردشگری (شهری، طبیعت‌گردی، تاریخی، خارجی و ...)،
+ساخته‌شده با **Jekyll**، به‌صورت **PWA کامل** و آماده هاست روی **GitHub Pages**.
 
 ---
 
@@ -15,19 +14,19 @@ jekyll-tajrobe/
 ├── manifest.webmanifest    # Web App Manifest — نصب PWA (طبق MDN)
 ├── sw.js                   # Service Worker — کش آفلاین (Network-first برای HTML)
 ├── offline.html            # صفحه fallback هنگام قطع اینترنت
-├── search.json             # فید JSON از تمام تجربه‌ها برای جستجوی سمت کلاینت
+├── search.json             # فید JSON از تمام لیدرها برای جستجوی سمت کلاینت
 ├── search.html             # صفحه جستجو (فیلتر لحظه‌ای روی search.json)
 ├── tags.html               # صفحه برچسب‌ها (ابر برچسب + فیلتر خودکار)
 ├── _data/
 │   ├── categories.yml      # منبع واحد دسته‌بندی‌ها
 │   └── navigation.yml      # آیتم‌های منو (خانه، دسته‌بندی، برچسب، جستجو، ثبت، درباره)
-├── _info/           # کالکشن Jekyll — هر فایل = یک تجربه
+├── _experiences/       # کالکشن Jekyll — هر فایل = یک پروفایل لیدر
 ├── _layouts/                (default, page, experience)
 ├── _includes/
 │   ├── head.html            # متادیتای PWA، manifest، آیکون‌ها، theme-color
 │   ├── header.html          # ناوبری + دکمه «نصب اپلیکیشن»
 │   ├── footer.html          # فوتر + بارگذاری pwa.js
-│   └── experience-card.html # کارت تجربه با تگ‌های قابل کلیک
+│   └── experience-card.html # کارت لیدر با تگ‌های قابل کلیک
 ├── assets/
 │   ├── css/main.css         # استایل کامل، PWA-safe-area، ریسپانسیو تا ۴۲۰px
 │   ├── js/main.js           # منوی موبایل
@@ -47,7 +46,7 @@ jekyll-tajrobe/
 | کار آفلاین | `sw.js` + `offline.html` | استراتژی Network-First برای صفحات HTML و Cache-First برای فایل‌های استاتیک |
 | آیکون‌های استاندارد | `assets/images/icons/` | ۷۲ تا ۵۱۲ پیکسل + نسخه Maskable برای اندروید |
 | نصب سفارشی | `pwa.js` | گوش‌دادن به `beforeinstallprompt` و نمایش دکمه «نصب اپلیکیشن» در هدر |
-| تجربه بومی در iOS | `head.html` | متاتگ‌های `apple-mobile-web-app-*` و `apple-touch-icon` |
+| سازگاری بومی در iOS | `head.html` | متاتگ‌های `apple-mobile-web-app-*` و `apple-touch-icon` |
 | رعایت Safe Area | `main.css` | `env(safe-area-inset-top/bottom)` برای گوشی‌های دارای Notch |
 
 این پیکربندی دقیقاً معیارهای نصب PWA طبق داکیومنت رسمی `web.dev/articles/install-criteria`
@@ -65,14 +64,14 @@ jekyll-tajrobe/
 
 | قابلیت | آدرس | توضیح |
 |---|---|---|
-| دسته‌بندی | `/categories/` | تجربه‌ها به تفکیک ۸ دسته با ناوبری چیپ‌مانند بالای صفحه |
-| برچسب‌ها | `/tags/` | ابر برچسب خودکار (Auto tag cloud) از تمام فایل‌های `_experiences`، بدون نیاز به نگهداری دستی لیست |
-| جستجو | `/search/` | جستجوی لحظه‌ای (debounced) در عنوان، شهر، برچسب و نام شرکت/فرد؛ از `search.json` تغذیه می‌شود |
+| دسته‌بندی | `/categories/` | لیدرها به تفکیک دسته‌های تخصصی با ناوبری چیپ‌مانند بالای صفحه |
+| برچسب‌ها | `/tags/` | ابر برچسب خودکار از تمام فایل‌های `_experiences`، بدون نیاز به نگهداری دستی لیست |
+| جستجو | `/search/` | جستجوی لحظه‌ای (debounced) در نام، شهر، تخصص و برچسب؛ از `search.json` تغذیه می‌شود |
 | جستجوی سریع در هدر | صفحه اصلی | فرم هیرو مستقیماً به `/search/?q=...` هدایت می‌شود |
-| فیلتر در کارت‌ها | همه‌جا | هر کارت تجربه، حداکثر ۳ تگ قابل کلیک نشان می‌دهد که به بخش مرتبط در `/tags/` می‌رود |
+| فیلتر در کارت‌ها | همه‌جا | هر کارت لیدر، حداکثر ۳ تگ قابل کلیک نشان می‌دهد که به بخش مرتبط در `/tags/` می‌رود |
 
 `search.json` به‌صورت خودکار توسط Jekyll از روی تمام فایل‌های کالکشن `_experiences` ساخته
-می‌شود؛ یعنی برای افزودن تجربه جدید کافی است فقط فایل Markdown اضافه شود و جستجو/تگ‌ها
+می‌شود؛ یعنی برای افزودن لیدر جدید کافی است فقط فایل Markdown اضافه شود و جستجو/تگ‌ها
 بدون هیچ کار دستی اضافه به‌روزرسانی می‌شوند.
 
 ---
@@ -100,37 +99,35 @@ bundle exec jekyll serve
 ۲. Form ID را کپی کرده و در `_config.yml` مقدار `formspree_form_id` را جایگزین کنید.
 
 فرم `submit.html` به‌صورت خودکار این مقدار را در `action` قرار می‌دهد. نام فیلدها فارسی و
-خوانا هستند (`name="عنوان تجربه"`) تا ایمیل دریافتی مستقیماً قابل استفاده باشد
+خوانا هستند (`name="نام لیدر"`) تا ایمیل دریافتی مستقیماً قابل استفاده باشد
 (طبق `help.formspree.io/articles/building-your-form/building-an-html-form/`).
 
 ---
 
-## ۶. افزودن تجربه جدید (توسط مدیر سایت)
+## ۶. افزودن لیدر جدید (توسط مدیر سایت)
 
 فایل Markdown جدید در `_experiences/` با این Front Matter بسازید:
 
 ```markdown
 ---
-title: "عنوان تجربه"
-category: work
-location: "شهر، کشور"
-author_name: "نام یا ناشناس"
-company_or_person: "نام شرکت/فرد (اختیاری)"
-address: "آدرس (اختیاری)"
-contact: "تماس (اختیاری)"
-date: 2026-07-22
-rating: 4
-recommend: "بله، پیشنهاد می‌کنم"
-price_range: "اختیاری"
-tags: [تگ۱, تگ۲]
+title: "نام لیدر"
+category: city_leader
+location: "شهر فعالیت"
+experience_years: 7
+languages: [فارسی, انگلیسی]
+specialties: [لیدر شهری, تور خصوصی]
+contact: "شماره تماس"
+website: "لینک اینستاگرام یا وب‌سایت"
+status: "تورهای خصوصی"
+tags: [تهران, شهری]
 image: /assets/images/نام-عکس.jpg
 images: ["/assets/images/img1.jpg"]
 videos: ["/assets/videos/clip1.mp4"]
 ---
-متن کامل تجربه...
+معرفی کوتاه لیدر...
 ```
 
-این تجربه به‌طور خودکار در صفحه اصلی، دسته‌بندی مربوطه، `/tags/`، و `/search/` ظاهر می‌شود
+این پروفایل به‌طور خودکار در صفحه اصلی، دسته‌بندی مربوطه، `/tags/`، و `/search/` ظاهر می‌شود
 — بدون هیچ تغییر دیگری در کد.
 
 ---

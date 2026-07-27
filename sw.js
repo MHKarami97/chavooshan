@@ -1,10 +1,12 @@
-﻿const CACHE_NAME = "chavooshan-v1.0.1";
-const OFFLINE_PAGE = "/offline.html";
+﻿const CACHE_NAME = "chavooshan-v1.1.0";
+const OFFLINE_PAGE = "/offline/";
 
 const urlsToCache = [
-  "/categories",
+  "/categories/",
   "/submit/",
   "/about/",
+  "/search/",
+  "/tags/",
   "/offline/",
   "/assets/css/main.css",
   "/assets/fonts/Vazirmatn-font-face.css",
@@ -12,7 +14,6 @@ const urlsToCache = [
   "/",
   "/index.html",
   "/offline.html",
-  "/assets/icons/favicon.ico",
   "/assets/icons/favicon.png",
   "/manifest.json",
   "/assets/fonts/Vazirmatn-font-face.css",
@@ -183,7 +184,7 @@ self.addEventListener("push", (event) => {
     },
   };
 
-  event.waitUntil(self.registration.showNotification("بدن ساز", options));
+  event.waitUntil(self.registration.showNotification("چاوشان", options));
 });
 
 // Notification click event

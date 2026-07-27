@@ -1,10 +1,10 @@
-title: "زروان"
-tagline: "تجربه‌های واقعی مردم؛ راهنمای تصمیم‌گیری بهتر"
+title: "چاوشان"
+tagline: "معرفی و ثبت‌نام لیدرهای حرفه‌ای گردشگری"
 description: >-
-  زروان بستری برای ثبت و اشتراک‌گذاری تجربه‌های واقعی افراد در زمینه‌های
-  مختلف مثل کار در شرکت‌ها، خرید از فروشگاه‌ها، سفر به شهرها، و تعامل با افراد
-  خدماتی است تا دیگران با آگاهی بیشتری تصمیم بگیرند.
-url: "https://zoorvan.ir" # آدرس اصلی گیت‌هاب‌پیجز خودتان را جایگزین کنید
+  چاوشان بستری برای معرفی لیدرهای حرفه‌ای، دسته‌بندی تخصص‌ها، و ثبت‌نام
+  راهنمایان گردشگری در زمینه‌های مختلف مثل لیدر شهری، طبیعت‌گردی، تاریخی،
+  تورهای خارجی و ماجراجویی است.
+url: "https://chavooshan.ir" # آدرس اصلی گیت‌هاب‌پیجز خودتان را جایگزین کنید
 baseurl: "/" # نام ریپازیتوری؛ اگر ریپو USERNAME.github.io است این را خالی بگذارید ""
 lang: fa
 lang_dir: rtl
@@ -12,15 +12,15 @@ author:
   name: "Mohammad Hossein Karami"
   site: "https://mhkarami97.ir"
 
-# --- فرم ثبت تجربه (Formspree) ---
+# --- فرم ثبت‌نام لیدر (Formspree) ---
 # شناسه فرم خودتان را از formspree.io دریافت کرده و اینجا جایگزین FORM_ID کنید
-formspree_form_id: "mrenagzb"
+formspree_form_id: "xojgybke"
 
-# --- کالکشن تجربه‌ها ---
+# --- کالکشن لیدرها ---
 collections:
-  info:
+  experiences:
     output: true
-    permalink: /experiences/:slug/
+    permalink: /leaders/:slug/
 
 defaults:
   - scope:
@@ -33,7 +33,7 @@ defaults:
     values:
       layout: "default"
 
-# --- دسته‌بندی‌های تجربه ---
+# --- دسته‌بندی‌های لیدر ---
 # لیست دسته‌بندی‌ها در _data/categories.yml نگهداری می‌شود
 
 markdown: kramdown

@@ -1,30 +1,29 @@
 ---
 layout: page
-title: ثبت اطلاعات جدید
+title: ثبت‌نام لیدر
 permalink: /submit/
 ---
 <div class="form-page">
   <p style="text-align:center; color:var(--color-foggy); max-width:600px; margin:0 auto 24px;">
-    فرم زیر را با جزئیات تجربه‌تان تکمیل کنید. اطلاعات شما مستقیماً برای سایت ارسال می‌شود
-    و پس از بررسی، تجربه‌تان روی سایت منتشر خواهد شد. لطفاً واقعیت را بنویسید و از توهین یا
-    افترا به اشخاص خودداری کنید.
+    فرم زیر را با اطلاعات لیدر یا گروه گردشگری تکمیل کنید. بعد از بررسی، پروفایل شما در سایت
+    نمایش داده می‌شود. لطفاً اطلاعات دقیق، شفاف و قابل‌استناد وارد کنید.
   </p>
 
   <form class="form-card" action="https://formspree.io/f/{{ site.formspree_form_id }}" method="POST"
     enctype="multipart/form-data">
     <!-- فیلدهای کنترلی Formspree -->
-    <input type="hidden" name="_subject" value="تجربه جدید در زروان">
+    <input type="hidden" name="_subject" value="ثبت‌نام لیدر جدید در چاوشان">
     <input type="text" name="_gotcha" style="display:none">
 
     <div class="form-group">
-      <label for="title">عنوان تجربه *</label>
-      <span class="hint">یک عنوان کوتاه و واضح، مثلاً «تجربه خرید از فروشگاه X در تهران»</span>
-      <input type="text" id="title" name="عنوان تجربه" required maxlength="120">
+      <label for="title">نام لیدر یا عنوان پروفایل *</label>
+      <span class="hint">مثلاً «علی رضایی» یا «لیدر طبیعت‌گردی تهران و البرز»</span>
+      <input type="text" id="title" name="نام لیدر" required maxlength="120">
     </div>
 
     <div class="form-group">
       <label for="category">دسته‌بندی *</label>
-      <select id="category" name="دسته‌بندی" required>
+      <select id="category" name="دسته‌بندی لیدر" required>
         <option value="">انتخاب کنید...</option>
         {% for cat in site.data.categories %}
         <option value="{{ cat.title }}">{{ cat.title }}</option>
@@ -34,79 +33,73 @@ permalink: /submit/
 
     <div class="form-row">
       <div class="form-group">
-        <label for="author_name">نام شما</label>
-        <span class="hint">اگر خالی بگذارید، «ناشناس» ثبت می‌شود</span>
-        <input type="text" id="author_name" name="نام ثبت‌کننده" maxlength="60">
+        <label for="city">شهر فعالیت *</label>
+        <span class="hint">مثلاً: تهران، شیراز، اصفهان، استانبول</span>
+        <input type="text" id="city" name="شهر فعالیت" required maxlength="80">
       </div>
       <div class="form-group">
-        <label for="email">ایمیل شما *</label>
-        <span class="hint">فقط برای پیگیری احتمالی؛ منتشر نمی‌شود</span>
-        <input type="email" id="email" name="ایمیل" required>
+        <label for="years">سابقه فعالیت (سال) *</label>
+        <span class="hint">به‌صورت عددی وارد کنید</span>
+        <input type="number" id="years" name="سابقه فعالیت" required min="0" max="50">
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label for="location">شهر / لوکیشن *</label>
-        <input type="text" id="location" name="لوکیشن" required placeholder="مثلاً: تهران، کرج، نورنبرگ آلمان">
+        <label for="languages">زبان‌ها</label>
+        <input type="text" id="languages" name="زبان‌ها" placeholder="مثلاً: فارسی، انگلیسی، ترکی">
       </div>
       <div class="form-group">
-        <label for="company">نام شرکت / فروشگاه / فرد</label>
-        <input type="text" id="company" name="نام شرکت یا فرد" placeholder="مثلاً: شرکت الف، فروشگاه ب">
+        <label for="contact">شماره تماس / واتساپ</label>
+        <input type="text" id="contact" name="شماره تماس" placeholder="مثلاً: 0912xxxxxxx">
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label for="address">آدرس دقیق (اختیاری)</label>
-        <input type="text" id="address" name="آدرس">
+        <label for="website">وب‌سایت یا اینستاگرام</label>
+        <input type="text" id="website" name="لینک شبکه اجتماعی" placeholder="مثلاً: instagram.com/...">
       </div>
       <div class="form-group">
-        <label for="contact">شماره تماس / لینک صفحه (اختیاری)</label>
-        <input type="text" id="contact" name="شماره یا لینک تماس">
+        <label for="status">وضعیت همکاری</label>
+        <select id="status" name="وضعیت همکاری">
+          <option value="">انتخاب کنید...</option>
+          <option value="تورهای خصوصی">تورهای خصوصی</option>
+          <option value="تورهای گروهی">تورهای گروهی</option>
+          <option value="هر دو">هر دو</option>
+        </select>
       </div>
     </div>
 
     <div class="form-group">
-      <label>امتیاز شما به این تجربه *</label>
-      <div class="rating-radio">
-        {% for i in (1..5) %}
-        <label><input type="radio" name="امتیاز" value="{{ i }}" {% if i==5 %}required{% endif %}> {{ i }}★</label>
-        {% endfor %}
-      </div>
+      <label for="specialties">تخصص‌ها *</label>
+      <span class="hint">مثلاً: لیدر شهری، طبیعت‌گردی، تاریخی، خارجی، کوهنوردی</span>
+      <input type="text" id="specialties" name="تخصص‌ها" required placeholder="با کاما جدا کنید">
     </div>
 
     <div class="form-group">
-      <label for="price_range">محدوده قیمت (اختیاری)</label>
-      <input type="text" id="price_range" name="محدوده قیمت" placeholder="مثلاً: ۵۰۰ تا ۷۰۰ هزار تومان">
+      <label for="license">مجوز یا مدارک</label>
+      <span class="hint">کارت لیدری، مجوز رسمی، دوره‌ها یا گواهی‌ها</span>
+      <input type="text" id="license" name="مدارک و مجوزها" placeholder="مثلاً: کارت لیدری، گواهی امداد و نجات">
     </div>
 
     <div class="form-group">
-      <label for="description">شرح کامل تجربه *</label>
-      <span class="hint">جزئیات، نقاط قوت و ضعف، و اینکه آیا آن را پیشنهاد می‌کنید یا نه</span>
-      <textarea id="description" name="توضیحات کامل" rows="8" required minlength="30"></textarea>
-    </div>
-
-    <div class="form-group">
-      <label>آیا این تجربه را به دیگران پیشنهاد می‌کنید؟</label>
-      <div class="rating-radio">
-        <label><input type="radio" name="پیشنهاد می‌شود" value="بله، پیشنهاد می‌کنم">بله</label>
-        <label><input type="radio" name="پیشنهاد می‌شود" value="نه، پیشنهاد نمی‌کنم">نه</label>
-        <label><input type="radio" name="پیشنهاد می‌شود" value="نظری‌ندارم">نظری‌ندارم</label>
-      </div>
+      <label for="description">معرفی کوتاه *</label>
+      <span class="hint">درباره سوابق، سبک کار، شهرهای تحت پوشش و مزیت‌های شما بنویسید</span>
+      <textarea id="description" name="معرفی کوتاه" rows="8" required minlength="30"></textarea>
     </div>
 
     <div class="form-group">
       <label for="tags">برچسب‌ها (اختیاری، با کاما جدا کنید)</label>
-      <input type="text" id="tags" name="برچسب‌ها" placeholder="مثلاً: کیفیت-پایین، پشتیبانی-خوب، ارزان">
+      <input type="text" id="tags" name="برچسب‌ها" placeholder="مثلاً: لیدر-شهری، تور-خصوصی، طبیعت‌گردی">
     </div>
 
     <div class="form-group">
-      <label for="photos">عکس‌ها (اختیاری — تا ۳ فایل)</label>
+      <label for="photos">عکس پروفایل (اختیاری)</label>
 
       <div class="file-upload" data-file-upload>
-        <input type="file" id="photos" name="عکس‌ها" accept="image/*" multiple class="file-upload__input"
-          data-max-files="3">
+        <input type="file" id="photos" name="عکس پروفایل" accept="image/*" class="file-upload__input"
+          data-max-files="1">
 
         <label for="photos" class="file-upload__label">
           <span class="file-upload__icon">📷</span>
@@ -114,32 +107,7 @@ permalink: /submit/
             برای انتخاب عکس کلیک کنید یا فایل را اینجا رها کنید
           </span>
           <span class="file-upload__subtext">
-            حداکثر ۳ فایل
-          </span>
-        </label>
-
-        <div class="file-upload__meta">
-          <span class="file-upload__status" data-file-status>
-            هنوز فایلی انتخاب نشده
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="videos">فیلم یا لینک ویدیو (اختیاری)</label>
-      <span class="hint">می‌توانید فایل ویدیویی کوچک آپلود کنید یا لینک آپارات/یوتیوب را در قسمت توضیحات بگذارید</span>
-
-      <div class="file-upload" data-file-upload>
-        <input type="file" id="videos" name="فیلم‌ها" accept="video/*" class="file-upload__input">
-
-        <label for="videos" class="file-upload__label">
-          <span class="file-upload__icon">🎬</span>
-          <span class="file-upload__text">
-            برای انتخاب ویدیو کلیک کنید یا فایل را اینجا رها کنید
-          </span>
-          <span class="file-upload__subtext">
-            یک فایل ویدیویی
+            یک فایل تصویری
           </span>
         </label>
 
@@ -154,30 +122,10 @@ permalink: /submit/
     <div class="form-group checkbox-group">
       <label>
         <input type="checkbox" class="auto-width" name="تایید صحت اطلاعات" value="تایید شد" required>
-        تایید می‌کنم این تجربه واقعی و متعلق به من است و حاوی محتوای توهین‌آمیز یا نادرست نیست *
+        تایید می‌کنم اطلاعات ثبت‌شده صحیح است و اجازه انتشار آن در سایت را دارم *
       </label>
     </div>
 
-    <button type="submit" class="submit-btn">ارسال تجربه برای بررسی</button>
+    <button type="submit" class="submit-btn">ارسال درخواست ثبت‌نام</button>
   </form>
 </div>
-
-<script>
-  document.querySelectorAll('input[type="file"].has-dropzone').forEach(input => {
-    input.addEventListener('dragover', e => e.preventDefault());
-    input.addEventListener('dragleave', e => e.target.classList.remove('dragover'));
-    input.addEventListener('dragenter', e => e.target.classList.add('dragover'));
-    input.addEventListener('drop', e => e.preventDefault());
-
-    const button = input.nextElementSibling;
-    if (button && button.classList.contains('submit-btn')) {
-      input.addEventListener('change', () => {
-        if (input.files.length > 0) {
-          input.classList.add('has-file');
-        } else {
-          input.classList.remove('has-file');
-        }
-      });
-    }
-  });
-</script>

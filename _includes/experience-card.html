@@ -1,5 +1,5 @@
 {% comment %}
-  کامپوننت کارت تجربه — قابل استفاده مجدد در صفحه اصلی، دسته‌بندی، برچسب‌ها و جستجو
+  کامپوننت کارت لیدر — قابل استفاده مجدد در صفحه اصلی، دسته‌بندی، برچسب‌ها و جستجو
   پارامتر ورودی: include.exp (یک آیتم از site.experiences)
 {% endcomment %}
 <article class="experience-card" data-experience-card>
@@ -16,8 +16,7 @@
     <h3><a href="{{ include.exp.url | relative_url }}">{{ include.exp.title }}</a></h3>
     <div class="meta">
       <span>📍 {{ include.exp.location }}</span>
-      <span>📅 {{ include.exp.date | date: "%Y/%m/%d" }}</span>
-      {% if include.exp.rating %}<span class="rating-stars">{% assign r = include.exp.rating %}{% for i in (1..5) %}{% if i <= r %}★{% else %}☆{% endif %}{% endfor %}</span>{% endif %}
+      {% if include.exp.experience_years %}<span>🧭 {{ include.exp.experience_years }} سال تجربه</span>{% endif %}
     </div>
     <p class="excerpt">{{ include.exp.summary | default: include.exp.content | strip_html | truncate: 140 }}</p>
     {% if include.exp.tags %}

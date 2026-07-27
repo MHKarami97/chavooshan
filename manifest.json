@@ -1,9 +1,9 @@
 {
   "id": "/",
   "scope": "/",
-  "name": "زروان",
-  "short_name": "زروان",
-  "description": "بستری برای ثبت و اشتراک‌گذاری تجربه‌های واقعی افراد در کار، خرید، سفر و خدمات",
+  "name": "چاوشان",
+  "short_name": "چاوشان",
+  "description": "بستری برای معرفی و ثبت‌نام لیدرهای حرفه‌ای گردشگری",
   "start_url": "/",
   "display": "fullscreen",
   "background_color": "#f7f7f7",
@@ -58,21 +58,21 @@
       "purpose": "maskable"
     }
   ],
-  "categories": ["utilities", "productivity", "tools"],
+  "categories": ["travel", "lifestyle", "utilities"],
   "screenshots": [
     {
       "src": "/assets/screenshots/01.jpg",
       "sizes": "576x1280",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "زروان"
+      "label": "چاوشان"
     }
   ],
   "shortcuts": [
     {
-      "name": "زروان",
-      "short_name": "زروان",
-      "description": "دسترسی سریع به زروان",
+      "name": "چاوشان",
+      "short_name": "چاوشان",
+      "description": "دسترسی سریع به چاوشان",
       "url": "/",
       "icons": [
         {

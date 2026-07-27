@@ -13,7 +13,7 @@
     .then(function (json) {
       data = json;
       status.textContent =
-        data.length + " تجربه ثبت‌شده — عبارت خود را تایپ کنید";
+        data.length + " لیدر ثبت‌شده — عبارت خود را تایپ کنید";
     })
     .catch(function () {
       status.textContent = "خطا در بارگذاری داده‌های جستجو";
@@ -27,10 +27,9 @@
       return;
     }
     items.forEach(function (exp) {
-      var stars = "";
-      var r = exp.rating || 0;
-      for (var i = 1; i <= 5; i++) stars += i <= r ? "★" : "☆";
       var catTitle = window.CATEGORY_MAP[exp.category] || exp.category;
+      var specialties = (exp.specialties || []).slice(0, 2).join("، ");
+      var years = exp.years ? exp.years + " سال تجربه" : "";
       var card = document.createElement("article");
       card.className = "experience-card";
       card.innerHTML =
@@ -50,14 +49,11 @@
         '">' +
         exp.title +
         "</a></h3>" +
-        '<div class="meta"><span>📍 ' +
-        exp.location +
-        '</span><span class="rating-stars">' +
-        stars +
-        "</span></div>" +
-        '<p class="excerpt">' +
-        exp.excerpt +
-        "</p>" +
+        '<div class="meta"><span>📍 ' + exp.location + '</span>' +
+        (years ? '<span>🧭 ' + years + '</span>' : '') +
+        "</div>" +
+        '<p class="excerpt">' + (exp.summary || "") + "</p>" +
+        (specialties ? '<p class="excerpt" style="color:var(--color-foggy); margin-top:-4px;">' + specialties + '</p>' : '') +
         "</div>";
       results.appendChild(card);
     });
@@ -68,7 +64,7 @@
     if (!term) {
       render(data.slice(0, 12));
       status.textContent =
-        data.length + " تجربه ثبت‌شده — عبارت خود را تایپ کنید";
+        data.length + " لیدر ثبت‌شده — عبارت خود را تایپ کنید";
       return;
     }
     var filtered = data.filter(function (exp) {
@@ -76,8 +72,11 @@
         exp.title,
         exp.location,
         exp.author,
-        exp.excerpt,
+        exp.status,
+        exp.summary,
         (exp.tags || []).join(" "),
+        (exp.specialties || []).join(" "),
+        (exp.languages || []).join(" "),
         window.CATEGORY_MAP[exp.category] || exp.category,
       ]
         .join(" ")

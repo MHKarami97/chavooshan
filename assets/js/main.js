@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // فیلتر ساده سمت کلاینت برای صفحه دسته‌بندی‌ها (بر اساس data-category)
+  // فیلتر ساده سمت کلاینت برای صفحه دسته‌بندی‌ها
   var searchInput = document.querySelector("[data-experience-search]");
   if (searchInput) {
     searchInput.addEventListener("input", function (e) {
