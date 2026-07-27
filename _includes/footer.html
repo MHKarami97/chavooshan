@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <h4>زروان</h4>
+        <a href="{{ '/about/' | relative_url }}">درباره ما</a>
+        <a href="{{ '/submit/' | relative_url }}">ثبت تجربه</a>
+        <a href="{{ '/categories/' | relative_url }}">دسته‌بندی‌ها</a>
+        <a href="{{ '/tags/' | relative_url }}">برچسب‌ها</a>
+      </div>
+      <div>
+        <h4>دسته‌بندی‌های محبوب</h4>
+        {% for cat in site.data.categories limit:4 %}
+        <a href="{{ '/categories/' | relative_url }}#{{ cat.id }}">{{ cat.title }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <a href="{{ site.author.site }}" target="_blank" rel="noopener">mhkarami97.ir</a>
+        <a href="{{ '/feed.xml' | relative_url }}">فید RSS</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; {{ site.time | date: '%Y' }} زروان | تجربه نامه
+    </div>
+  </div>
+</footer>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/pwa.js' | relative_url }}"></script>

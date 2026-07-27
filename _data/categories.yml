@@ -1,0 +1,99 @@
+- id: city_leader
+  title: "لیدر شهری"
+  icon: "building-2"
+  description: "راهنمایی گردشگران در بازدید از جاذبه‌های شهری، بازارها، کافه‌ها و مکان‌های تفریحی شهر [web:3]"
+
+- id: nature_leader
+  title: "لیدر لوکیشن طبیعی"
+  icon: "mountain"
+  description: "راهنمایی تخصصی در طبیعت‌گردی شامل کوهستان، جنگل، کویر، دریاچه و آبشار [web:6]"
+
+- id: historical_leader
+  title: "لیدر لوکیشن تاریخی"
+  icon: "landmark"
+  description: "معرفی و راهنمایی در بناها، خانه‌های تاریخی، موزه‌ها و آثار باستانی [web:5]"
+
+- id: desert_leader
+  title: "لیدر کویرنوردی"
+  icon: "sun"
+  description: "تخصص در تورهای کویری، شب‌مانی در کویر و مسیرهای بیابانی"
+
+- id: mountaineering_leader
+  title: "لیدر کوهنوردی"
+  icon: "flag"
+  description: "راهنمایی صعود به قله‌ها و مسیرهای کوهستانی با تجهیزات تخصصی"
+
+- id: cave_leader
+  title: "لیدر غارنوردی"
+  icon: "compass"
+  description: "راهنمایی در غارهای طبیعی و مسیرهای زیرزمینی با رعایت نکات ایمنی"
+
+- id: coastal_leader
+  title: "لیدر ساحلی و جزیره‌ای"
+  icon: "waves"
+  description: "راهنمایی تورهای ساحلی، جزیره‌گردی و فعالیت‌های دریایی"
+
+- id: agriculture_leader
+  title: "لیدر تخصصی کشاورزی"
+  icon: "wheat"
+  description: "معرفی تجربه‌های کشاورزی محلی مانند لیدر برنج‌کاری، زعفران‌کاری یا باغداری"
+
+- id: handicraft_leader
+  title: "لیدر صنایع‌دستی"
+  icon: "hammer"
+  description: "آشنایی گردشگران با هنرهای دستی محلی مانند قالی‌بافی، سفالگری و خاتم‌کاری"
+
+- id: culinary_leader
+  title: "لیدر آشپزی محلی"
+  icon: "chef-hat"
+  description: "برگزاری تورهای آشپزی و آشنایی با غذاهای بومی هر منطقه"
+
+- id: photography_leader
+  title: "لیدر عکاسی"
+  icon: "camera"
+  description: "راهنمایی تخصصی برای عکاسی از طبیعت، معماری و لوکیشن‌های خاص [web:1]"
+
+- id: birdwatching_leader
+  title: "لیدر پرنده‌نگری"
+  icon: "bird"
+  description: "راهنمایی تورهای مشاهده پرندگان در زیستگاه‌های طبیعی"
+
+- id: nomadic_leader
+  title: "لیدر عشایری و روستایی"
+  icon: "tent"
+  description: "معرفی سبک زندگی عشایر و روستاهای هدف گردشگری"
+
+- id: religious_leader
+  title: "لیدر زیارتی و مذهبی"
+  icon: "sparkles"
+  description: "راهنمایی تورهای زیارتی و بازدید از اماکن مذهبی"
+
+- id: agency
+  title: "آژانس‌های مسافرتی"
+  icon: "briefcase"
+  description: "معرفی آژانس‌های گردشگری فعال در برگزاری تورهای داخلی و خارجی [web:3]"
+
+- id: international_leader
+  title: "لیدر تورهای خارجی"
+  icon: "globe"
+  description: "تجربه راهنمایی گروه‌ها در سفرهای بین‌المللی و آشنایی با کشورهای دیگر"
+
+- id: adventure_leader
+  title: "لیدر تورهای ماجراجویی"
+  icon: "zap"
+  description: "برگزاری تورهای پرهیجان مانند رفتینگ، پاراگلایدر و طبیعت‌گردی سخت"
+
+- id: event_leader
+  title: "لیدر رویداد و فستیوال"
+  icon: "calendar"
+  description: "راهنمایی گردشگران در بازدید از فستیوال‌ها و جشن‌های محلی"
+
+- id: education
+  title: "آموزش و کلاس‌ها"
+  icon: "book-open"
+  description: "تجربه شرکت در دوره، کلاس آموزشی، دانشگاه یا آموزشگاه"
+
+- id: other
+  title: "سایر تجربه‌ها"
+  icon: "layers"
+  description: "هر تجربه دیگری که می‌تواند به تصمیم‌گیری دیگران کمک کند"  

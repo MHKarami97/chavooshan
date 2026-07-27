@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "mhk.zoorvan",
+      "sha256_cert_fingerprints": [
+        "7B:C9:ED:D5:F5:87:6E:DD:C5:86:5D:50:CF:ED:6D:F5:9B:23:6B:BF:69:D2:15:47:57:B6:6A:5F:D8:79:2A:BB"
+      ]
+    }
+  },
+  {
+    "relation": ["check_validation"],
+    "target": {
+      "namespace": "cafebazaar_twa",
+      "package_name": "mhk.zoorvan",
+      "sha256_cert_fingerprints": [
+        "7B:C9:ED:D5:F5:87:6E:DD:C5:86:5D:50:CF:ED:6D:F5:9B:23:6B:BF:69:D2:15:47:57:B6:6A:5F:D8:79:2A:BB"
+      ]
+    }
+  }
+]
