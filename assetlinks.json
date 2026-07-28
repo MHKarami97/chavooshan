@@ -9,7 +9,7 @@ permalink: .well-known/assetlinks.json
       "namespace": "android_app",
       "package_name": "mhk.chavooshan",
       "sha256_cert_fingerprints": [
-        ""
+        "09:EB:87:0F:57:15:EB:90:48:6C:29:35:B1:99:B0:FD:B5:00:D4:67:F7:A5:EC:D7:E0:F8:01:A8:39:0E:A9:FE"
       ]
     }
   },
@@ -19,7 +19,7 @@ permalink: .well-known/assetlinks.json
       "namespace": "cafebazaar_twa",
       "package_name": "mhk.chavooshan",
       "sha256_cert_fingerprints": [
-        ""
+        "09:EB:87:0F:57:15:EB:90:48:6C:29:35:B1:99:B0:FD:B5:00:D4:67:F7:A5:EC:D7:E0:F8:01:A8:39:0E:A9:FE"
       ]
     }
   }
